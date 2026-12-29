@@ -1,4 +1,22 @@
 {
   "version": 1,
-  "extensions": []
+  "extensions": [
+    {
+      "id": "blank.recent-changes",
+      "name": "recent-changes",
+      "publisher": "blank",
+      "displayName": "Recent Changes",
+      "description": "Lists the files that changed in a folder and the folders below it.",
+      "version": "1.0.0",
+      "engines": {
+        "blank": "^1.53.0"
+      },
+      "releasedAt": "2026-12-29T11:44:15Z",
+      "iconUrl": "https://raw.githubusercontent.com/yongilkim01/blank-extensions/blank.recent-changes-1.0.0/extensions/blank.recent-changes/icon.png",
+      "readmeUrl": "https://raw.githubusercontent.com/yongilkim01/blank-extensions/blank.recent-changes-1.0.0/extensions/blank.recent-changes/README.md",
+      "downloadUrl": "https://github.com/yongilkim01/blank-extensions/releases/download/blank.recent-changes-1.0.0/blank.recent-changes-1.0.0.bext",
+      "size": 78767,
+      "sha256": "8bea74d0de3f62c0b01d7677094f4d40655619eb6e2e7bb7a87ce9fb4413f472"
+    }
+  ]
 }
