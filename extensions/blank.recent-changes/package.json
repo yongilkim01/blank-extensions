@@ -1,0 +1,39 @@
+{
+  "name": "recent-changes",
+  "publisher": "blank",
+  "displayName": "Recent Changes",
+  "description": "Lists the files that changed in a folder and the folders below it.",
+  "version": "1.0.0",
+  "icon": "icon.png",
+  "main": "extension.wasm",
+  "activationEvents": ["onStartupFinished"],
+  "engines": { "blank": "^1.53.0" },
+  "contributes": {
+    "configuration": {
+      "title": "Recent Changes",
+      "properties": {
+        "recentChanges.folder": {
+          "type": "string",
+          "default": "",
+          "description": "The folder to watch. When it is empty, a folder dialog asks for one, which is then kept here."
+        },
+        "recentChanges.leaveOut": {
+          "type": "array",
+          "default": [".git", ".hg", ".svn", "node_modules", "target"],
+          "description": "The names of files and folders that are not watched, at any depth."
+        },
+        "recentChanges.maxItems": {
+          "type": "number",
+          "default": 20,
+          "description": "How many files the list keeps."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [{ "id": "recentChanges", "title": "Recent Changes", "icon": "sidebar.png" }]
+    },
+    "views": {
+      "recentChanges": [{ "id": "recentChanges.list", "name": "Changed Files" }]
+    }
+  }
+}

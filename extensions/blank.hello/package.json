@@ -1,0 +1,23 @@
+{
+  "name": "hello",
+  "publisher": "blank",
+  "displayName": "Hello",
+  "description": "Shows a message when blank starts.",
+  "version": "1.0.0",
+  "icon": "icon.png",
+  "main": "extension.wasm",
+  "activationEvents": ["onStartupFinished"],
+  "engines": { "blank": "^1.53.0" },
+  "contributes": {
+    "configuration": {
+      "title": "Hello",
+      "properties": {
+        "hello.text": {
+          "type": "string",
+          "default": "Hello from the extension",
+          "description": "The text of the message."
+        }
+      }
+    }
+  }
+}

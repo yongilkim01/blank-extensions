@@ -1,0 +1,10 @@
+[package]
+name = "hello"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+blank-extension = { path = "../../sdk/blank-extension" }
