@@ -38,7 +38,8 @@ blank unpacks it into the folder `<publisher.name-version>`. One package fits ev
 
 ## index.json
 
-blank reads `https://raw.githubusercontent.com/yongilkim01/blank-extensions/main/index.json`.
+blank reads `https://raw.githubusercontent.com/yongilkim01/blank-extensions/main/index.json`. GitHub serves it from a cache
+for up to five minutes, so a new version can show that much later.
 
 ```json
 {
