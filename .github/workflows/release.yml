@@ -1,0 +1,49 @@
+# A tag publisher.name-version makes the release of that version and its entry in index.json. Every step reads what is there already,
+# so a run that is repeated, or that follows one that stopped halfway, ends in the same release and the same index.
+name: Release
+on:
+  push:
+    tags: ['*.*-*.*.*']
+  workflow_dispatch: # gh workflow run release.yml --ref <tag>
+permissions:
+  contents: write
+concurrency:
+  group: release-${{ github.ref }}
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check the tag
+        run: node tools/store.mjs check-tag "$TAG"
+      - name: Build and release, unless this version is released
+        run: |
+          draft=$(gh release view "$TAG" --json isDraft --jq .isDraft || echo none)
+          if [ "$draft" = false ]; then exit 0; fi
+          # A draft is what a run that stopped during the upload left. Nobody could download it.
+          if [ "$draft" = true ]; then gh release delete "$TAG" --yes; fi
+          node tools/store.mjs package "${TAG%-*}"
+          gh release create "$TAG" "dist/$TAG.bext" --verify-tag --latest=false --title "$TAG" --notes "Install this extension from blank."
+      - name: Update index.json on main
+        run: |
+          gh release download "$TAG" --pattern "$TAG.bext" --dir "$RUNNER_TEMP"
+          released_at=$(gh release view "$TAG" --json publishedAt --jq .publishedAt)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Another tag's run may push first. Then this push is refused, and the entry goes into the new main.
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            git fetch --depth=1 origin main
+            git checkout --force --detach FETCH_HEAD
+            node tools/store.mjs index --released-at "$released_at" "$RUNNER_TEMP/$TAG.bext"
+            if git diff --quiet; then exit 0; fi
+            git commit --all --message "Index $TAG"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((RANDOM % 5 + 1))
+          done
+          exit 1
