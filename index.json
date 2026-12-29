@@ -2,6 +2,23 @@
   "version": 1,
   "extensions": [
     {
+      "id": "blank.hello",
+      "name": "hello",
+      "publisher": "blank",
+      "displayName": "Hello",
+      "description": "Shows a message when blank starts.",
+      "version": "1.0.0",
+      "engines": {
+        "blank": "^1.53.0"
+      },
+      "releasedAt": "2026-12-29T11:44:15Z",
+      "iconUrl": "https://raw.githubusercontent.com/yongilkim01/blank-extensions/blank.hello-1.0.0/extensions/blank.hello/icon.png",
+      "readmeUrl": "https://raw.githubusercontent.com/yongilkim01/blank-extensions/blank.hello-1.0.0/extensions/blank.hello/README.md",
+      "downloadUrl": "https://github.com/yongilkim01/blank-extensions/releases/download/blank.hello-1.0.0/blank.hello-1.0.0.bext",
+      "size": 56688,
+      "sha256": "abdfd7daba2db98240dabfb060258e6c2d77fde921e7cad4bae5f0a6ca70e57a"
+    },
+    {
       "id": "blank.recent-changes",
       "name": "recent-changes",
       "publisher": "blank",
